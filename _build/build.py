@@ -78,7 +78,7 @@ PLATFORMS = {
       channel='https://t.me/+o4L5wq8P-pNlMWZi',
       neuroom=True,   # плашка «химия и биология»
       practicum=False,   # практикум закончился, плашку убрали
-      blackfriday='https://t.me/EdhackMargo_bot?start=dl-1795594158f06b5902a1fb',
+      blackfriday=False,   # Чёрная пятница закончилась, плашку убрали
       videopromo='https://t.me/EdhackMargo_bot?start=dl-1795701836707',   # «4 вещи за новую четверть»
       cards=LESSON_CARDS + ['gonka'],
       hidden=[],
@@ -91,7 +91,7 @@ PLATFORMS = {
       channel='https://t.me/+7sPl4z8dBiw2YTVi',
       neuroom=False,
       practicum=False,   # практикум закончился, плашку убрали
-      blackfriday='https://edhacking.getcourse.ru/black-friday-2026?utm_source=instagram&utm_medium=taplink&utm_campaign=black-friday-2026',
+      blackfriday=False,   # Чёрная пятница закончилась, плашку убрали
       videopromo=False,   # «4 вещи за новую четверть»: ссылки для Instagram пока нет
       cards=LESSON_CARDS,
       hidden=[],
@@ -104,7 +104,7 @@ PLATFORMS = {
       channel='https://t.me/+hYBj5MtyjL0zMjMy',
       neuroom=True,   # плашка «химия и биология»
       practicum=False,   # практикум закончился, плашку убрали
-      blackfriday='https://t.me/EdhackMargo_bot?start=dl-179559421708c062fa68f7',
+      blackfriday=False,   # Чёрная пятница закончилась, плашку убрали
       videopromo='https://t.me/EdhackMargo_bot?start=dl-1795702801812',   # «Как использовать ИИ учителю. 10 идей»
       cards=LESSON_CARDS + ['gonka'],
       hidden=[],
