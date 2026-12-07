@@ -79,6 +79,7 @@ PLATFORMS = {
       neuroom=True,   # плашка «химия и биология»
       practicum=False,   # практикум закончился, плашку убрали
       blackfriday=False,   # Чёрная пятница закончилась, плашку убрали
+      guidepromo='https://t.me/EdhackMargo_bot?start=dl-1796639118189',   # «Нейросети с нуля», пошаговый план (только TikTok)
       videopromo='https://t.me/EdhackMargo_bot?start=dl-1795701836707',   # «4 вещи за новую четверть»
       cards=LESSON_CARDS + ['gonka'],
       hidden=[],
@@ -152,10 +153,12 @@ def build(src, out_dir):
     chem = open(os.path.join(here, 'chem.html'), encoding='utf-8').read()
     bf = open(os.path.join(here, 'bf.html'), encoding='utf-8').read()
     vp = open(os.path.join(here, 'video-promo.html'), encoding='utf-8').read()
+    gp = open(os.path.join(here, 'guide-promo.html'), encoding='utf-8').read()
     P = PLATFORMS[src]
     pr = open(os.path.join(here, 'practicum.html'), encoding='utf-8').read().replace(
         '{{PRACTICUM_URL}}', P.get('practicum') or '')
     bf_block = bf.replace('{{BF_URL}}', P.get('blackfriday') or '') if P.get('blackfriday') else ''
+    gp_block = gp.replace('{{GUIDEPROMO_URL}}', P.get('guidepromo') or '') if P.get('guidepromo') else ''
     vp_block = vp.replace('{{VIDEOPROMO_URL}}', P.get('videopromo') or '') if P.get('videopromo') else ''
     P = PLATFORMS[src]
     shown, hidden = [], []
@@ -174,6 +177,7 @@ def build(src, out_dir):
            + '\n\n      </nav>')
     html = (t.replace('{{CARDS}}', nav)
              .replace('{{BLACKFRIDAY}}', bf_block)
+             .replace('{{GUIDEPROMO}}', gp_block)
              .replace('{{VIDEOPROMO}}', vp_block)
              .replace('{{MONSTER}}', P['monster'])
              .replace('{{CHANNEL}}', P['channel'])
