@@ -69,6 +69,19 @@ VIDEOS = [  # сверху вниз; пустой список = плашек н
        desc='Загружаете фото страницы в бесплатную нейросеть Qwen и получаете план, объяснение, задания и мини-игру. А потом превращаете все в интерактив. Пошагово, чтобы повторить со своей темой.'),
 ]
 
+import re as _re
+def NB(s):
+    s = _re.sub(r'(?<![\wа-яё])(в|во|на|за|и|с|со|к|по|из|от|до|без|для|не|что|как|а|о|у|ИИ)\s', lambda m: m.group(1) + '\u00a0', s, flags=_re.I)
+    return _re.sub(r'(\d)\s+(?=[а-яё])', '\\1\u00a0', s, flags=_re.I)
+
+# ---------- ВИДЕО СВЕРХУ (только TikTok: вместо монстрика) ----------
+TOP_10_TASKS = dict(id='zg3Vn8Tn3ys', tag='Видео · YouTube',
+       title='10 задач учителя, которые ИИ делает за 5 минут',
+       desc='Какие рутинные задачи отдать нейросети уже сегодня, чтобы освободить вечер.')
+TOP_TEST_8MIN = dict(id='5R-IGhjypPk', tag='Бесплатный видеоурок · YouTube',
+       title='Тест в интерактив за 8 минут в бесплатной нейронке',
+       desc='Превращаете обычный тест в интерактивный тренажёр без программирования. Показываю по шагам, чтобы повторить со своей темой.')
+
 # ---------- ПЛОЩАДКИ ----------
 # cards: порядок карточек; tg: ссылки для карточек, ведущих сразу в Telegram
 # hidden: карточки, которые пока выключены (появятся, когда уберешь из списка)
@@ -79,8 +92,9 @@ PLATFORMS = {
       neuroom=True,   # плашка «химия и биология»
       practicum=False,   # практикум закончился, плашку убрали
       blackfriday=False,   # Чёрная пятница закончилась, плашку убрали
-      guidepromo='https://t.me/EdhackMargo_bot?start=dl-1796639118189',   # «Нейросети с нуля», пошаговый план (только TikTok)
-      videopromo='https://t.me/EdhackMargo_bot?start=dl-1795701836707',   # «4 вещи за новую четверть»
+      guidepromo='https://edugamechanger-lab.github.io/vecher-s-nulya/',   # «Нейросети с нуля», пошаговый план (только TikTok)
+      videopromo=False,   # плашку «10 идей» через бота заменили карточкой YouTube (topvideos)
+      topvideos=[TOP_10_TASKS, TOP_TEST_8MIN],   # вместо монстрика: карточки видео сверху (только TikTok)
       cards=LESSON_CARDS + ['gonka'],
       hidden=[],
       tg={'detective':'https://t.me/+4XKcWlmjE700ZjU6',
@@ -155,11 +169,22 @@ def build(src, out_dir):
     vp = open(os.path.join(here, 'video-promo.html'), encoding='utf-8').read()
     gp = open(os.path.join(here, 'guide-promo.html'), encoding='utf-8').read()
     P = PLATFORMS[src]
+    mon = open(os.path.join(here, 'monster.html'), encoding='utf-8').read()
     pr = open(os.path.join(here, 'practicum.html'), encoding='utf-8').read().replace(
         '{{PRACTICUM_URL}}', P.get('practicum') or '')
     bf_block = bf.replace('{{BF_URL}}', P.get('blackfriday') or '') if P.get('blackfriday') else ''
     gp_block = gp.replace('{{GUIDEPROMO_URL}}', P.get('guidepromo') or '') if P.get('guidepromo') else ''
     vp_block = vp.replace('{{VIDEOPROMO_URL}}', P.get('videopromo') or '') if P.get('videopromo') else ''
+    def vcard(x, cls=''):
+        return (vt.replace('{{VIDEO_URL}}', 'https://youtu.be/' + x['id']).replace('{{VIDEO_ID}}', x['id'])
+                  .replace('{{V_TAG}}', x['tag']).replace('{{V_TITLE}}', NB(x['title'])).replace('{{V_DESC}}', NB(x['desc']))
+                  .replace('class="video"', 'class="video video-top"') if cls else
+                vt.replace('{{VIDEO_URL}}', 'https://youtu.be/' + x['id']).replace('{{VIDEO_ID}}', x['id'])
+                  .replace('{{V_TAG}}', x['tag']).replace('{{V_TITLE}}', NB(x['title'])).replace('{{V_DESC}}', NB(x['desc'])))
+    if P.get('topvideos'):
+        hero = ''.join(vcard(x, 'top') for x in P['topvideos'])
+    else:
+        hero = mon.replace('{{MONSTER}}', P['monster'])
     P = PLATFORMS[src]
     shown, hidden = [], []
     for k in P['cards']:
@@ -179,12 +204,12 @@ def build(src, out_dir):
              .replace('{{BLACKFRIDAY}}', bf_block)
              .replace('{{GUIDEPROMO}}', gp_block)
              .replace('{{VIDEOPROMO}}', vp_block)
-             .replace('{{MONSTER}}', P['monster'])
+             .replace('{{HERO}}', hero)
              .replace('{{CHANNEL}}', P['channel'])
              .replace('{{BUILD}}', BUILD_ID)
              .replace('{{PRACTICUM}}', pr if P.get('practicum') else '')
              .replace('{{VIDEO}}', ''.join(vt.replace('{{VIDEO_URL}}', 'https://youtu.be/' + x['id']).replace('{{VIDEO_ID}}', x['id'])
-                      .replace('{{V_TAG}}', x['tag']).replace('{{V_TITLE}}', x['title']).replace('{{V_DESC}}', x['desc']) for x in VIDEOS))
+                      .replace('{{V_TAG}}', x['tag']).replace('{{V_TITLE}}', NB(x['title'])).replace('{{V_DESC}}', NB(x['desc'])) for x in VIDEOS))
              .replace('{{NEUROOM}}', table + (chem if P['neuroom'] else ''))
              .replace('/* ---------- TELEGRAM ---------- */', EXTRA_CSS.strip() + '\n\n/* ---------- TELEGRAM ---------- */', 1))
     assert '{{' not in html

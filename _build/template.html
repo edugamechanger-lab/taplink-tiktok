@@ -218,6 +218,9 @@ h1 span{display:block;color:var(--violet)}
   background:#fff;border:2px solid #ffd0cc;border-radius:28px;padding:18px;margin:-24px 0 48px;
   box-shadow:0 10px 26px rgba(229,57,53,.12);transition:transform .18s,box-shadow .18s
 }
+.video.video-top{margin:0 0 20px}
+.video-top + .video{margin-top:0}
+.practicum-guide + .video.video-top,.practicum + .video.video-top{margin-top:20px}
 .video:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(229,57,53,.2)}
 .video:focus-visible{outline:3px solid var(--violet);outline-offset:4px}
 .v-thumb{position:relative;display:block;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#1E1B57;transform:rotate(-1.5deg)}
@@ -337,52 +340,7 @@ footer span{color:var(--violet)}
 
     <div class="wrap">
 
-{{BLACKFRIDAY}}{{GUIDEPROMO}}{{VIDEOPROMO}}      <!-- ===== МОНСТРИК: видеоурок через бота ===== -->
-      <div class="feature">
-        <div class="monster-wrap" aria-hidden="true">
-          <svg class="monster" viewBox="0 0 220 220">
-            <!-- облачко с вопросом -->
-            <rect x="128" y="6" width="84" height="44" rx="14" fill="#fff"/>
-            <path d="M146 48l-10 14 22-14z" fill="#fff"/>
-            <text x="170" y="35" text-anchor="middle" font-family="Golos Text,Arial" font-weight="800" font-size="18" fill="#1E1B57">7 × 8 ?</text>
-            <!-- рожки -->
-            <path d="M72 70 60 34l26 26z" fill="#F6C760"/>
-            <path d="M148 70l12-36-26 26z" fill="#F6C760"/>
-            <!-- тело -->
-            <path d="M44 120c0-46 30-66 66-66s66 20 66 66v54c0 14-10 22-22 22-10 0-14-10-22-10s-12 10-22 10-14-10-22-10-12 10-22 10c-12 0-24-8-24-22z" fill="#5F5CF2"/>
-            <!-- пятнышки -->
-            <circle cx="70" cy="150" r="7" fill="#A5A2F7"/><circle cx="152" cy="160" r="5" fill="#A5A2F7"/><circle cx="140" cy="136" r="4" fill="#A5A2F7"/>
-            <!-- глаз -->
-            <circle cx="110" cy="92" r="26" fill="#fff"/>
-            <circle cx="116" cy="95" r="12" fill="#1E1B57"/>
-            <circle cx="120" cy="90" r="4" fill="#fff"/>
-            <rect class="eye-lid" x="84" y="66" width="52" height="52" rx="26" fill="#5F5CF2"/>
-            <!-- рот -->
-            <path d="M88 128q22 22 44 0" fill="#1E1B57"/>
-            <path d="M96 131l5 8 5-7 5 7 5-7 5 7 5-8" fill="#fff"/>
-            <!-- ручки -->
-            <path d="M46 126c-14 0-22-12-20-22" fill="none" stroke="#5F5CF2" stroke-width="10" stroke-linecap="round"/>
-            <path d="M174 126c14 0 22-12 20-22" fill="none" stroke="#5F5CF2" stroke-width="10" stroke-linecap="round"/>
-            <!-- варианты ответа -->
-            <rect x="14" y="200" width="56" height="18" rx="9" fill="#ffffff22"/>
-            <rect x="82" y="200" width="56" height="18" rx="9" fill="#F6C760"/>
-            <rect x="150" y="200" width="56" height="18" rx="9" fill="#ffffff22"/>
-            <text x="42" y="213" text-anchor="middle" font-family="Golos Text,Arial" font-weight="700" font-size="11" fill="#fff">54</text>
-            <text x="110" y="213" text-anchor="middle" font-family="Golos Text,Arial" font-weight="800" font-size="11" fill="#1E1B57">56 ✓</text>
-            <text x="178" y="213" text-anchor="middle" font-family="Golos Text,Arial" font-weight="700" font-size="11" fill="#fff">64</text>
-          </svg>
-        </div>
-
-        <div>
-          <span class="new">Новое · бесплатный видеоурок</span>
-          <h3>Монстрик, который проводит тест вместо вас</h3>
-          <p>Интерактивный тренажер: монстрик задает вопросы, радуется правильным ответам и по-другому реагирует на ошибки. Подходит для любого предмета, а вопросы вы меняете под свой класс.</p>
-          <p><b>Такого монстрика можно сделать самой с помощью ИИ</b>, без программирования и на бесплатных сервисах. Показываю по шагам в видеоуроке.</p>
-          <a class="bot-btn" href="{{MONSTER}}" target="_blank" rel="noopener noreferrer">
-            Получить видеоурок ↗
-          </a>
-        </div>
-      </div>
+{{BLACKFRIDAY}}{{GUIDEPROMO}}{{VIDEOPROMO}}{{HERO}}
 
 {{PRACTICUM}}{{VIDEO}}{{NEUROOM}}      <div class="section-head">
         <h2>Что попробуем сегодня?</h2>
