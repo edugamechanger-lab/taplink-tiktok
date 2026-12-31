@@ -91,6 +91,7 @@ PLATFORMS = {
       channel='https://t.me/+o4L5wq8P-pNlMWZi',
       advent='https://t.me/EdhackMargo_bot?start=dl-1797488269d9f7196ec71f',   # «Новогодний адвент-календарь»
       igry5='https://t.me/EdhackMargo_bot?start=dl-1797488221580',   # «5 игр на последние уроки»
+      komandy='https://t.me/EdhackMargo_bot?start=dl-1798723569391',   # «Работа в командах на уроке», диплинк метки тикток_таплинк_сингапур_команды
       neuroom=True,   # плашка «химия и биология»
       practicum=False,   # практикум закончился, плашку убрали
       blackfriday=False,   # Чёрная пятница закончилась, плашку убрали
@@ -108,6 +109,7 @@ PLATFORMS = {
       channel='https://t.me/+7sPl4z8dBiw2YTVi',
       advent='https://t.me/EdhackMargo_bot?start=dl-1797488269d9f7196ec71f',   # «Новогодний адвент-календарь»
       igry5='https://t.me/EdhackMargo_bot?start=dl-1797488221580',   # «5 игр на последние уроки»
+      komandy=False,   # «Работа в командах»: в Instagram плашку не ставим
       neuroom=False,
       practicum=False,   # практикум закончился, плашку убрали
       blackfriday=False,   # Чёрная пятница закончилась, плашку убрали
@@ -123,6 +125,7 @@ PLATFORMS = {
       channel='https://t.me/+hYBj5MtyjL0zMjMy',
       advent='https://t.me/EdhackMargo_bot?start=dl-1797488269d9f7196ec71f',   # «Новогодний адвент-календарь»
       igry5='https://t.me/EdhackMargo_bot?start=dl-1797488221580',   # «5 игр на последние уроки»
+      komandy='https://t.me/EdhackMargo_bot?start=dl-1798723658267',   # «Работа в командах на уроке», диплинк метки ютуб_таплинк_сингапур_команды
       neuroom=True,   # плашка «химия и биология»
       practicum=False,   # практикум закончился, плашку убрали
       blackfriday=False,   # Чёрная пятница закончилась, плашку убрали
@@ -176,6 +179,7 @@ def build(src, out_dir):
     gp = open(os.path.join(here, 'guide-promo.html'), encoding='utf-8').read()
     adv = open(os.path.join(here, 'advent.html'), encoding='utf-8').read()
     ig5 = open(os.path.join(here, 'igry5.html'), encoding='utf-8').read()
+    kom = open(os.path.join(here, 'komandy.html'), encoding='utf-8').read()
     P = PLATFORMS[src]
     mon = open(os.path.join(here, 'monster.html'), encoding='utf-8').read()
     pr = open(os.path.join(here, 'practicum.html'), encoding='utf-8').read().replace(
@@ -185,6 +189,7 @@ def build(src, out_dir):
     vp_block = vp.replace('{{VIDEOPROMO_URL}}', P.get('videopromo') or '') if P.get('videopromo') else ''
     adv_block = adv.replace('{{ADVENT_URL}}', P.get('advent') or '') if P.get('advent') else ''
     ig5_block = ig5.replace('{{IGRY5_URL}}', P.get('igry5') or '') if P.get('igry5') else ''
+    kom_block = kom.replace('{{KOMANDY_URL}}', P.get('komandy') or '') if P.get('komandy') else ''
     def vcard(x, cls=''):
         return (vt.replace('{{VIDEO_URL}}', 'https://youtu.be/' + x['id']).replace('{{VIDEO_ID}}', x['id'])
                   .replace('{{V_TAG}}', x['tag']).replace('{{V_TITLE}}', NB(x['title'])).replace('{{V_DESC}}', NB(x['desc']))
@@ -211,6 +216,7 @@ def build(src, out_dir):
            + '\n\n'.join(shown) + ('\n\n' + '\n'.join(hidden) if hidden else '')
            + '\n\n      </nav>')
     html = (t.replace('{{CARDS}}', nav)
+             .replace('{{KOMANDY}}', kom_block)
              .replace('{{ADVENT}}', adv_block)
              .replace('{{IGRY5}}', ig5_block)
              .replace('{{BLACKFRIDAY}}', bf_block)
